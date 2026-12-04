@@ -1,0 +1,60 @@
+{
+  "_comment": "响应模板与路由配置示例。字段对齐目标程序真实协议后再改。",
+  "routes": {
+    "/api/v1/license/verify": "success",
+    "/api/v1/license/activate": "activate",
+    "/api/v1/license/heartbeat": "heartbeat",
+    "/api/v1/license/renew": "activate",
+    "*/user/login": "success",
+    "*/device/register": "activate"
+  },
+  "responses": {
+    "success": {
+      "code": 0,
+      "msg": "ok",
+      "data": {
+        "token": "{token}",
+        "expire_at": "{expire_at}",
+        "features": "{features}",
+        "machine_code": "{machine_code}",
+        "server_time": "{now}",
+        "server_timestamp": "{timestamp}"
+      }
+    },
+    "activate": {
+      "code": 0,
+      "msg": "activated",
+      "data": {
+        "token": "{token}",
+        "expire_at": "{expire_at}",
+        "license_type": "pro",
+        "features": "{features}"
+      }
+    },
+    "heartbeat": {
+      "code": 0,
+      "msg": "ok",
+      "data": {
+        "server_time": "{now}",
+        "server_timestamp": "{timestamp}",
+        "expire_at": "{expire_at}"
+      }
+    },
+    "fail": {
+      "code": 1,
+      "msg": "card invalid"
+    },
+    "expired": {
+      "code": 2,
+      "msg": "card expired"
+    },
+    "banned": {
+      "code": 3,
+      "msg": "card banned"
+    },
+    "machine_mismatch": {
+      "code": 4,
+      "msg": "machine mismatch"
+    }
+  }
+}

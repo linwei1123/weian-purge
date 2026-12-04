@@ -1,0 +1,31 @@
+{
+  "default_expire_days": 3650,
+  "cards": {
+    "TEST-1111-2222-3333": {
+      "expire": "2035-01-01",
+      "machine": "*",
+      "features": ["pro", "export", "cloud"]
+    },
+    "TEST-4444-5555-6666": {
+      "expire": "2030-06-30",
+      "machine": "*",
+      "features": ["pro"]
+    },
+    "BIND-7777-8888-9999": {
+      "expire": "2035-01-01",
+      "machine": "A1B2C3D4E5F6",
+      "features": ["pro", "export"]
+    },
+    "DEAD-0000-0000-0000": {
+      "expire": "2020-01-01",
+      "machine": "*",
+      "features": ["pro"]
+    },
+    "BANNED-1111-1111-1111": {
+      "expire": "2035-01-01",
+      "machine": "*",
+      "banned": true,
+      "features": []
+    }
+  }
+}
